@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arch Health — Patient Checkout System</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <nav class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">A</div>
+        <div class="brand-text">
+          <span class="brand-name">Arch Health</span>
+          <span class="brand-sub">Patient Checkout</span>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-view="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </a></li>
+        <li><a href="#" class="nav-link" data-view="checkout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          Checkout
+        </a></li>
+        <li><a href="#" class="nav-link" data-view="dme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-3a2 2 0 01-2-2V2"/><path d="M9 18a2 2 0 01-2-2V4a2 2 0 012-2h7l4 4v10a2 2 0 01-2 2H9z"/><path d="M3 7.6v12.8A1.6 1.6 0 004.6 22h9.8"/></svg>
+          DME Inventory
+        </a></li>
+        <li><a href="#" class="nav-link" data-view="reports">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">SJ</div>
+          <div class="user-details">
+            <span class="user-name">Sarah Johnson</span>
+            <span class="user-role">Front Desk</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <!-- Dashboard View -->
+      <section id="view-dashboard" class="view active">
+        <header class="view-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="view-subtitle">Monday, March 16, 2026</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline" onclick="App.showEndOfDay()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              End of Day
+            </button>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Collected Today</div>
+            <div class="stat-value">$2,847.32</div>
+            <div class="stat-change positive">+12% vs last Monday</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Patients Checked Out</div>
+            <div class="stat-value">14</div>
+            <div class="stat-change">of 22 scheduled</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Collection Rate</div>
+            <div class="stat-value">91.3%</div>
+            <div class="stat-change positive">Above 90% target</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Checkout Time</div>
+            <div class="stat-value">3:42</div>
+            <div class="stat-change positive">Under 4 min target</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Pending Checkouts</h2>
+              <span class="badge badge-warning">8 waiting</span>
+            </div>
+            <div class="card-body">
+              <div class="patient-list" id="pending-checkouts-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Today's Collections</h2>
+            </div>
+            <div class="card-body">
+              <div class="collections-breakdown">
+                <div class="collection-row">
+                  <span class="collection-label"><span class="dot dot-blue"></span>Copay</span>
+                  <span class="collection-amount">$750.00</span>
+                </div>
+                <div class="collection-row">
+                  <span class="collection-label"><span class="dot dot-purple"></span>Coinsurance</span>
+                  <span class="collection-amount">$412.00</span>
+                </div>
+                <div class="collection-row">
+                  <span class="collection-label"><span class="dot dot-green"></span>Cash Pay</span>
+                  <span class="collection-amount">$985.00</span>
+                </div>
+                <div class="collection-row">
+                  <span class="collection-label"><span class="dot dot-orange"></span>DME</span>
+                  <span class="collection-amount">$456.32</span>
+                </div>
+                <div class="collection-row">
+                  <span class="collection-label"><span class="dot dot-pink"></span>OTC Products</span>
+                  <span class="collection-amount">$198.56</span>
+                </div>
+                <div class="collection-row">
+                  <span class="collection-label"><span class="dot dot-gray"></span>Sales Tax</span>
+                  <span class="collection-amount">$45.44</span>
+                </div>
+                <div class="collection-row total">
+                  <span class="collection-label">Total Collected</span>
+                  <span class="collection-amount">$2,847.32</span>
+                </div>
+              </div>
+
+              <div class="payment-methods-summary">
+                <h3>By Payment Method</h3>
+                <div class="method-bar">
+                  <div class="method-segment card-segment" style="width:68%" title="Card: $1,936.18"></div>
+                  <div class="method-segment cash-segment" style="width:22%" title="Cash: $626.41"></div>
+                  <div class="method-segment check-segment" style="width:7%" title="Check: $199.28"></div>
+                  <div class="method-segment hsa-segment" style="width:3%" title="HSA: $85.45"></div>
+                </div>
+                <div class="method-legend">
+                  <span><span class="dot dot-blue"></span>Card $1,936.18</span>
+                  <span><span class="dot dot-green"></span>Cash $626.41</span>
+                  <span><span class="dot dot-orange"></span>Check $199.28</span>
+                  <span><span class="dot dot-purple"></span>HSA $85.45</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem">
+          <div class="card-header">
+            <h2>Recent Checkouts</h2>
+          </div>
+          <div class="card-body no-padding">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Provider</th>
+                  <th>Visit Type</th>
+                  <th>Total Charged</th>
+                  <th>Collected</th>
+                  <th>Method</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="recent-checkouts-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkout View -->
+      <section id="view-checkout" class="view">
+        <header class="view-header">
+          <div>
+            <button class="btn btn-ghost" onclick="App.navigate('dashboard')" id="back-to-dashboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </button>
+          </div>
+        </header>
+
+        <div class="checkout-container">
+          <!-- Visit Summary Header -->
+          <div class="visit-header card">
+            <div class="visit-header-content">
+              <div class="patient-info-block">
+                <div class="patient-avatar-lg" id="checkout-avatar">MR</div>
+                <div>
+                  <h2 id="checkout-patient-name">Margaret Robinson</h2>
+                  <div class="patient-meta">
+                    <span id="checkout-dob">DOB: 04/12/1958</span>
+                    <span class="separator">|</span>
+                    <span id="checkout-insurance">Medicare Part B + Medigap Plan F</span>
+                  </div>
+                </div>
+              </div>
+              <div class="visit-details">
+                <div class="visit-detail">
+                  <span class="detail-label">Provider</span>
+                  <span class="detail-value" id="checkout-provider">Dr. James Chen, DPM</span>
+                </div>
+                <div class="visit-detail">
+                  <span class="detail-label">Visit Type</span>
+                  <span class="detail-value" id="checkout-visit-type">Follow-up</span>
+                </div>
+                <div class="visit-detail">
+                  <span class="detail-label">Date</span>
+                  <span class="detail-value" id="checkout-date">03/16/2026</span>
+                </div>
+              </div>
+            </div>
+            <div class="visit-alerts" id="checkout-alerts">
+              <div class="alert alert-info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Copay of $50.00 was <strong>not</strong> collected at check-in</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-grid">
+            <!-- Left Column: Charges -->
+            <div class="checkout-left">
+              <!-- Charges Breakdown -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Charges Breakdown</h2>
+                  <div class="card-header-actions">
+                    <button class="btn btn-sm btn-outline" onclick="App.showAddOTC()">+ Add OTC Item</button>
+                    <button class="btn btn-sm btn-outline" onclick="App.showAddDME()">+ Add DME</button>
+                  </div>
+                </div>
+                <div class="card-body no-padding">
+                  <table class="data-table charges-table">
+                    <thead>
+                      <tr>
+                        <th>Line Item</th>
+                        <th>Category</th>
+                        <th>Code</th>
+                        <th>Billed To</th>
+                        <th class="text-right">Amount</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="charges-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- DME Dispensing -->
+              <div class="card" id="dme-dispensing-card">
+                <div class="card-header">
+                  <h2>DME to Dispense</h2>
+                  <span class="badge badge-warning" id="dme-dispense-badge">2 items</span>
+                </div>
+                <div class="card-body">
+                  <div class="dme-dispense-list" id="dme-dispense-list"></div>
+                </div>
+              </div>
+
+              <!-- Provider Recommendations -->
+              <div class="card" id="recommendations-card">
+                <div class="card-header">
+                  <h2>Provider Recommendations</h2>
+                  <span class="badge badge-info">Dr. Chen recommends</span>
+                </div>
+                <div class="card-body">
+                  <div class="recommendation-list" id="recommendation-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Summary & Actions -->
+            <div class="checkout-right">
+              <div class="card summary-card">
+                <div class="card-header">
+                  <h2>Balance Summary</h2>
+                </div>
+                <div class="card-body">
+                  <div class="summary-lines" id="summary-lines"></div>
+                  <div class="summary-total" id="summary-total"></div>
+                  <button class="btn btn-primary btn-lg btn-full" onclick="App.showPayment()" id="collect-payment-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    Collect Payment
+                  </button>
+                  <div class="summary-actions">
+                    <button class="btn btn-outline btn-sm" onclick="App.showDiscount()">Apply Discount</button>
+                    <button class="btn btn-outline btn-sm" onclick="App.showWaiver()">Waive Charge</button>
+                    <button class="btn btn-outline btn-sm" onclick="App.deferCoinsurance()">Defer Coinsurance</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" id="prior-balance-card" style="display:none">
+                <div class="card-header">
+                  <h2>Prior Balance</h2>
+                </div>
+                <div class="card-body">
+                  <div class="prior-balance-amount" id="prior-balance-amount">$0.00</div>
+                  <p class="prior-balance-desc">Outstanding from previous visits</p>
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="include-prior-balance" onchange="App.togglePriorBalance()">
+                    Include in today's collection
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>Follow-Up</h2>
+                </div>
+                <div class="card-body">
+                  <div class="followup-info">
+                    <p id="followup-text">Provider recommends follow-up in <strong>4 weeks</strong></p>
+                    <button class="btn btn-outline btn-sm btn-full" onclick="App.showSchedule()">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      Schedule Appointment
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DME Inventory View -->
+      <section id="view-dme" class="view">
+        <header class="view-header">
+          <div>
+            <h1>DME Inventory</h1>
+            <p class="view-subtitle">Manage medical equipment catalog and stock levels</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export
+            </button>
+            <button class="btn btn-primary" onclick="App.showAddDMEItem()">+ Add Item</button>
+          </div>
+        </header>
+
+        <div class="stats-grid stats-grid-3">
+          <div class="stat-card">
+            <div class="stat-label">Total SKUs</div>
+            <div class="stat-value">24</div>
+          </div>
+          <div class="stat-card stat-card-warning">
+            <div class="stat-label">Low Stock Alerts</div>
+            <div class="stat-value">3</div>
+            <div class="stat-change negative">Needs reorder</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">DME Revenue (MTD)</div>
+            <div class="stat-value">$8,432</div>
+            <div class="stat-change positive">+8% vs last month</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Equipment Catalog</h2>
+            <div class="card-header-actions">
+              <div class="search-input">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" placeholder="Search items..." id="dme-search" oninput="App.filterDME(this.value)">
+              </div>
+              <select class="select-input" id="dme-filter" onchange="App.filterDMECategory(this.value)">
+                <option value="all">All Categories</option>
+                <option value="boot">Walking Boots</option>
+                <option value="orthotic">Orthotics</option>
+                <option value="brace">Braces</option>
+                <option value="compression">Compression</option>
+                <option value="shoe">Post-Op Shoes</option>
+              </select>
+            </div>
+          </div>
+          <div class="card-body no-padding">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>HCPCS</th>
+                  <th>Sizes</th>
+                  <th>In Stock</th>
+                  <th>Reorder At</th>
+                  <th>Insurance Price</th>
+                  <th>Retail Price</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="dme-inventory-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports View -->
+      <section id="view-reports" class="view">
+        <header class="view-header">
+          <div>
+            <h1>Reports</h1>
+            <p class="view-subtitle">Financial performance and collection analytics</p>
+          </div>
+          <div class="header-actions">
+            <select class="select-input" id="report-period">
+              <option value="today">Today</option>
+              <option value="week" selected>This Week</option>
+              <option value="month">This Month</option>
+              <option value="quarter">This Quarter</option>
+            </select>
+            <button class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export PDF
+            </button>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Charges</div>
+            <div class="stat-value">$18,432</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Collected at Checkout</div>
+            <div class="stat-value">$16,842</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Collection Rate</div>
+            <div class="stat-value">91.4%</div>
+            <div class="stat-change positive">Above 90% target</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Deferred to Billing</div>
+            <div class="stat-value">$1,590</div>
+          </div>
+        </div>
+
+        <div class="reports-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Collections by Category</h2>
+            </div>
+            <div class="card-body">
+              <div class="chart-placeholder">
+                <div class="bar-chart" id="collections-chart">
+                  <div class="bar-group">
+                    <div class="bar-label">Copay</div>
+                    <div class="bar-track"><div class="bar-fill bar-blue" style="width: 72%"></div></div>
+                    <div class="bar-value">$4,850</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-label">Coinsurance</div>
+                    <div class="bar-track"><div class="bar-fill bar-purple" style="width: 48%"></div></div>
+                    <div class="bar-value">$3,214</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-label">Cash Pay</div>
+                    <div class="bar-track"><div class="bar-fill bar-green" style="width: 55%"></div></div>
+                    <div class="bar-value">$3,680</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-label">DME</div>
+                    <div class="bar-track"><div class="bar-fill bar-orange" style="width: 42%"></div></div>
+                    <div class="bar-value">$2,834</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-label">OTC</div>
+                    <div class="bar-track"><div class="bar-fill bar-pink" style="width: 28%"></div></div>
+                    <div class="bar-value">$1,876</div>
+                  </div>
+                  <div class="bar-group">
+                    <div class="bar-label">Tax</div>
+                    <div class="bar-track"><div class="bar-fill bar-gray" style="width: 6%"></div></div>
+                    <div class="bar-value">$388</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Collection Rate Trend</h2>
+            </div>
+            <div class="card-body">
+              <div class="trend-chart" id="trend-chart">
+                <div class="trend-target-line">
+                  <span>90% target</span>
+                </div>
+                <div class="trend-bars">
+                  <div class="trend-bar-group">
+                    <div class="trend-bar" style="height: 82%"><span>82%</span></div>
+                    <div class="trend-label">Mon</div>
+                  </div>
+                  <div class="trend-bar-group">
+                    <div class="trend-bar" style="height: 88%"><span>88%</span></div>
+                    <div class="trend-label">Tue</div>
+                  </div>
+                  <div class="trend-bar-group">
+                    <div class="trend-bar above-target" style="height: 94%"><span>94%</span></div>
+                    <div class="trend-label">Wed</div>
+                  </div>
+                  <div class="trend-bar-group">
+                    <div class="trend-bar above-target" style="height: 91%"><span>91%</span></div>
+                    <div class="trend-label">Thu</div>
+                  </div>
+                  <div class="trend-bar-group">
+                    <div class="trend-bar above-target" style="height: 96%"><span>96%</span></div>
+                    <div class="trend-label">Fri</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reports-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Coinsurance Accuracy</h2>
+            </div>
+            <div class="card-body">
+              <div class="accuracy-metrics">
+                <div class="accuracy-metric">
+                  <div class="accuracy-label">Estimated at Checkout</div>
+                  <div class="accuracy-value">$3,214</div>
+                </div>
+                <div class="accuracy-metric">
+                  <div class="accuracy-label">Actual (Post-Adjudication)</div>
+                  <div class="accuracy-value">$3,087</div>
+                </div>
+                <div class="accuracy-metric">
+                  <div class="accuracy-label">Variance</div>
+                  <div class="accuracy-value positive">+$127 (4.1%)</div>
+                </div>
+                <div class="accuracy-metric">
+                  <div class="accuracy-label">Accuracy Rate</div>
+                  <div class="accuracy-value">95.9%</div>
+                </div>
+              </div>
+              <div class="accuracy-bar">
+                <div class="accuracy-bar-label">Within 10% target</div>
+                <div class="accuracy-bar-track">
+                  <div class="accuracy-bar-fill" style="width: 95.9%"></div>
+                  <div class="accuracy-bar-target" style="left: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Top DME Items</h2>
+            </div>
+            <div class="card-body no-padding">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Units</th>
+                    <th>Revenue</th>
+                    <th>Margin</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>CAM Walker Boot</td>
+                    <td>12</td>
+                    <td>$2,880</td>
+                    <td><span class="badge badge-success">62%</span></td>
+                  </tr>
+                  <tr>
+                    <td>Prefab Orthotic Inserts</td>
+                    <td>18</td>
+                    <td>$1,620</td>
+                    <td><span class="badge badge-success">58%</span></td>
+                  </tr>
+                  <tr>
+                    <td>Ankle Brace</td>
+                    <td>8</td>
+                    <td>$960</td>
+                    <td><span class="badge badge-success">55%</span></td>
+                  </tr>
+                  <tr>
+                    <td>Compression Stockings</td>
+                    <td>22</td>
+                    <td>$880</td>
+                    <td><span class="badge badge-warning">42%</span></td>
+                  </tr>
+                  <tr>
+                    <td>Post-Op Shoe</td>
+                    <td>6</td>
+                    <td>$540</td>
+                    <td><span class="badge badge-success">51%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.5rem">
+          <div class="card-header">
+            <h2>Staff Collection Performance</h2>
+          </div>
+          <div class="card-body no-padding">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Staff Member</th>
+                  <th>Checkouts</th>
+                  <th>Total Collected</th>
+                  <th>Avg per Visit</th>
+                  <th>Collection Rate</th>
+                  <th>Avg Checkout Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="staff-name">Sarah Johnson</span></td>
+                  <td>42</td>
+                  <td>$9,284</td>
+                  <td>$221</td>
+                  <td><span class="badge badge-success">94.2%</span></td>
+                  <td>3:28</td>
+                </tr>
+                <tr>
+                  <td><span class="staff-name">Maria Garcia</span></td>
+                  <td>38</td>
+                  <td>$7,932</td>
+                  <td>$209</td>
+                  <td><span class="badge badge-success">91.8%</span></td>
+                  <td>3:55</td>
+                </tr>
+                <tr>
+                  <td><span class="staff-name">David Kim</span></td>
+                  <td>35</td>
+                  <td>$6,458</td>
+                  <td>$184</td>
+                  <td><span class="badge badge-warning">87.3%</span></td>
+                  <td>4:12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2>Collect Payment</h2>
+        <button class="modal-close" onclick="App.closeModal('payment-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-grid">
+          <div class="payment-left">
+            <div class="payment-amount-display">
+              <div class="payment-amount-label">Amount to Collect</div>
+              <div class="payment-amount-value" id="payment-total">$358.43</div>
+            </div>
+
+            <div class="payment-methods">
+              <h3>Payment Method</h3>
+              <div class="payment-method-options">
+                <label class="payment-method-option selected" data-method="card">
+                  <input type="radio" name="payment-method" value="card" checked>
+                  <div class="method-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    <span>Credit / Debit Card</span>
+                  </div>
+                </label>
+                <label class="payment-method-option" data-method="cash">
+                  <input type="radio" name="payment-method" value="cash">
+                  <div class="method-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                    <span>Cash</span>
+                  </div>
+                </label>
+                <label class="payment-method-option" data-method="check">
+                  <input type="radio" name="payment-method" value="check">
+                  <div class="method-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Check</span>
+                  </div>
+                </label>
+                <label class="payment-method-option" data-method="hsa">
+                  <input type="radio" name="payment-method" value="hsa">
+                  <div class="method-card">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    <span>HSA / FSA</span>
+                  </div>
+                </label>
+              </div>
+
+              <label class="checkbox-label" style="margin-top: 1rem">
+                <input type="checkbox" id="split-payment-toggle" onchange="App.toggleSplitPayment()">
+                Split across multiple methods
+              </label>
+
+              <div id="split-payment-fields" style="display:none">
+                <div class="split-payment-row">
+                  <select class="select-input">
+                    <option>Credit / Debit Card</option>
+                    <option>Cash</option>
+                    <option>Check</option>
+                    <option>HSA / FSA</option>
+                  </select>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix">$</span>
+                    <input type="number" class="text-input" placeholder="0.00" id="split-amount-1">
+                  </div>
+                </div>
+                <div class="split-payment-row">
+                  <select class="select-input">
+                    <option>Cash</option>
+                    <option>Credit / Debit Card</option>
+                    <option>Check</option>
+                    <option>HSA / FSA</option>
+                  </select>
+                  <div class="input-with-prefix">
+                    <span class="input-prefix">$</span>
+                    <input type="number" class="text-input" placeholder="0.00" id="split-amount-2">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cash-specific fields -->
+            <div id="cash-fields" style="display: none">
+              <div class="form-group">
+                <label class="form-label">Amount Tendered</label>
+                <div class="input-with-prefix">
+                  <span class="input-prefix">$</span>
+                  <input type="number" class="text-input" placeholder="0.00" id="cash-tendered" oninput="App.calculateChange()">
+                </div>
+              </div>
+              <div class="change-display" id="change-display" style="display:none">
+                <span>Change Due:</span>
+                <strong id="change-amount">$0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="payment-right">
+            <h3>Payment Allocation</h3>
+            <div class="allocation-preview" id="allocation-preview"></div>
+            <div class="receipt-options">
+              <h3>Receipt Delivery</h3>
+              <label class="checkbox-label">
+                <input type="checkbox" checked>
+                Print receipt
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" checked>
+                Email to patient
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox">
+                Text to patient
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.showPaymentPlan()">Set Up Payment Plan</button>
+        <button class="btn btn-primary btn-lg" onclick="App.processPayment()" id="process-payment-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Process Payment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-overlay" id="receipt-modal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2>Receipt</h2>
+        <button class="modal-close" onclick="App.closeModal('receipt-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="receipt" id="receipt-content">
+          <div class="receipt-header">
+            <h3>Arch Health Podiatry</h3>
+            <p>1200 Medical Center Dr, Suite 400<br>Austin, TX 78701<br>(512) 555-0180<br>NPI: 1234567890</p>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-patient">
+            <p><strong id="receipt-patient-name">Margaret Robinson</strong></p>
+            <p id="receipt-date">Date of Visit: 03/16/2026</p>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-section">
+            <h4>Insurance-Billed Services</h4>
+            <div class="receipt-note">Your insurance has been billed. You may receive a separate statement if your balance changes after processing.</div>
+            <div id="receipt-insurance-items"></div>
+          </div>
+          <div class="receipt-section">
+            <h4>Cash-Pay Services</h4>
+            <div id="receipt-cashpay-items"></div>
+          </div>
+          <div class="receipt-section">
+            <h4>Products Purchased</h4>
+            <div id="receipt-product-items"></div>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-totals" id="receipt-totals"></div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-payment" id="receipt-payment"></div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-footer">
+            <p>Thank you for choosing Arch Health Podiatry!</p>
+            <p>Questions about your bill? Call (512) 555-0180</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.printReceipt()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print
+        </button>
+        <button class="btn btn-outline" onclick="App.emailReceipt()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </button>
+        <button class="btn btn-primary" onclick="App.completeCheckout()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Plan Modal -->
+  <div class="modal-overlay" id="plan-modal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2>Set Up Payment Plan</h2>
+        <button class="modal-close" onclick="App.closeModal('plan-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="payment-plan-form">
+          <div class="plan-summary">
+            <div class="plan-summary-label">Total Balance</div>
+            <div class="plan-summary-value" id="plan-total">$358.43</div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Number of Installments</label>
+              <select class="select-input" id="plan-installments" onchange="App.updatePlanPreview()">
+                <option value="2">2 payments</option>
+                <option value="3" selected>3 payments</option>
+                <option value="4">4 payments</option>
+                <option value="6">6 payments</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Frequency</label>
+              <select class="select-input" id="plan-frequency">
+                <option value="monthly" selected>Monthly</option>
+                <option value="biweekly">Bi-weekly</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Collect today (1st installment)</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" class="text-input" id="plan-first-payment" value="119.48">
+            </div>
+          </div>
+          <div class="plan-schedule" id="plan-schedule">
+            <h4>Payment Schedule</h4>
+            <div class="plan-schedule-row">
+              <span>Today — March 16, 2026</span>
+              <span>$119.48</span>
+            </div>
+            <div class="plan-schedule-row">
+              <span>April 16, 2026</span>
+              <span>$119.48</span>
+            </div>
+            <div class="plan-schedule-row">
+              <span>May 16, 2026</span>
+              <span>$119.47</span>
+            </div>
+            <div class="plan-schedule-row total">
+              <span>Total</span>
+              <span>$358.43</span>
+            </div>
+          </div>
+          <div class="plan-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Patient will receive automated reminders 3 days before each payment date.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.closeModal('plan-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="App.confirmPaymentPlan()">Confirm Payment Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add OTC Modal -->
+  <div class="modal-overlay" id="otc-modal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2>Add OTC Product</h2>
+        <button class="modal-close" onclick="App.closeModal('otc-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="search-input" style="margin-bottom: 1rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search products..." id="otc-search">
+        </div>
+        <div class="product-grid" id="otc-product-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- End of Day Modal -->
+  <div class="modal-overlay" id="eod-modal">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h2>End of Day Reconciliation</h2>
+        <button class="modal-close" onclick="App.closeModal('eod-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="eod-section">
+          <h3>Cash Drawer Count</h3>
+          <div class="eod-row">
+            <span>Expected Cash Total</span>
+            <span class="eod-value">$626.41</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Counted Cash Total</label>
+            <div class="input-with-prefix">
+              <span class="input-prefix">$</span>
+              <input type="number" class="text-input" placeholder="0.00" id="eod-cash-count" value="626.41">
+            </div>
+          </div>
+          <div class="eod-variance" id="eod-variance">
+            <span class="badge badge-success">No variance</span>
+          </div>
+        </div>
+        <div class="eod-section">
+          <h3>Day Summary</h3>
+          <div class="eod-row">
+            <span>Total Transactions</span>
+            <span class="eod-value">14</span>
+          </div>
+          <div class="eod-row">
+            <span>Card Payments</span>
+            <span class="eod-value">$1,936.18</span>
+          </div>
+          <div class="eod-row">
+            <span>Cash Payments</span>
+            <span class="eod-value">$626.41</span>
+          </div>
+          <div class="eod-row">
+            <span>Check Payments</span>
+            <span class="eod-value">$199.28</span>
+          </div>
+          <div class="eod-row">
+            <span>HSA/FSA Payments</span>
+            <span class="eod-value">$85.45</span>
+          </div>
+          <div class="eod-row total">
+            <span>Total Collected</span>
+            <span class="eod-value">$2,847.32</span>
+          </div>
+        </div>
+        <div class="eod-section">
+          <h3>Unfinalized Encounters</h3>
+          <div class="alert alert-warning">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>2 encounters have not been checked out today</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.closeModal('eod-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="App.closeDay()">Close Day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Modal -->
+  <div class="modal-overlay" id="schedule-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Schedule Follow-Up</h2>
+        <button class="modal-close" onclick="App.closeModal('schedule-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Provider</label>
+          <select class="select-input">
+            <option selected>Dr. James Chen, DPM</option>
+            <option>Dr. Lisa Park, DPM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recommended Timeframe</label>
+          <div class="recommended-timeframe">4 weeks</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" class="text-input" value="2026-04-13">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <select class="select-input">
+            <option>9:00 AM</option>
+            <option>9:30 AM</option>
+            <option selected>10:00 AM</option>
+            <option>10:30 AM</option>
+            <option>11:00 AM</option>
+            <option>1:00 PM</option>
+            <option>1:30 PM</option>
+            <option>2:00 PM</option>
+            <option>2:30 PM</option>
+            <option>3:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Visit Type</label>
+          <select class="select-input">
+            <option selected>Follow-up</option>
+            <option>Wound Check</option>
+            <option>DME Fitting</option>
+            <option>Post-Op</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="App.closeModal('schedule-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="App.confirmSchedule()">Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
